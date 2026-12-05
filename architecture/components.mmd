@@ -1,0 +1,14 @@
+flowchart LR
+  P[Publisher session] -->|publish manifest + objects| S1[(Primary custodian)]
+  P -->|publish manifest + objects| S2[(Secondary custodian)]
+  R[Recipient] -->|verify copy| S1
+  R -->|verify copy| S2
+  R -->|signed ACK| G[Publisher registry]
+  O[Owner] -->|endorse exact digest| A[[Trusted anchor]]
+  F[Fresh process] -->|read| S1
+  F -->|read| S2
+  F -->|keys and endorsements| A
+  F --> B[Briefing with citations]
+  L[Owner-signed live record] --> C[Reconcile]
+  B --> C --> N[Proposed next steps - never executed]
+  C --> K[Checkpoint v+1]

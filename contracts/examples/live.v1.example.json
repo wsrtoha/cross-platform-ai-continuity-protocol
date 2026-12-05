@@ -1,0 +1,14 @@
+{
+  "as_of": "2030-01-11T09:00:00Z",
+  "events": [
+    {
+      "at": "2030-01-11T08:00:00Z",
+      "id": "E-001",
+      "task": "T-002",
+      "type": "TASK_DONE"
+    }
+  ],
+  "mac": "ac62657489114b6a9f2acfe1a3246c710d780698dd75012675083a6b37a4138e",
+  "schema": "continuity.live.v1",
+  "scope": "lab"
+}

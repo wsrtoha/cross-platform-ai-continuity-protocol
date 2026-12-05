@@ -1,0 +1,29 @@
+{
+  "agent": "alpha",
+  "artifacts": [
+    {
+      "bytes": 1667,
+      "name": "state.json",
+      "sha256": "51d572cdb86b4ba50f014884d64525cfcf3ad17a5b6682be8d48422e5c3e82a3"
+    }
+  ],
+  "created_at": "2030-01-10T12:10:00Z",
+  "kind": "checkpoint",
+  "known_gaps": [],
+  "predecessor": null,
+  "provenance": [
+    "synthetic fixture"
+  ],
+  "schema": "continuity.manifest.v1",
+  "scope": "lab",
+  "task_ids": [
+    "T-002",
+    "T-003",
+    "T-004"
+  ],
+  "version": 1,
+  "watermark": {
+    "position": "E-001",
+    "source": "live"
+  }
+}

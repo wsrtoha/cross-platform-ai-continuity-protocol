@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph Trusted
+    A[[Anchor: keys, owner endorsements]]
+    G[Publisher registry]
+  end
+  subgraph Untrusted storage
+    S1[(Primary)]
+    S2[(Secondary)]
+  end
+  subgraph Untrusted data
+    T[Artifact text]
+    LV[Live record without valid owner MAC]
+  end
+  S1 -- digest verified --> Rec[Recovery]
+  S2 -- digest verified --> Rec
+  A -- authority --> Rec
+  T -- quoted, flagged, never executed --> Rec
+  LV -. ignored .-> Rec

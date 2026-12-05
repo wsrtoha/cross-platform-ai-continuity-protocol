@@ -1,0 +1,9 @@
+Cross-Platform AI Continuity Protocol
+Copyright 2026 Anton Bortnyk
+
+This product is a synthetic reference implementation. It was implemented with AI
+assistance (Claude) and reviewed by a second AI provider (ChatGPT); architecture and
+protocol design are the copyright holder's.
+
+Portions (continuity/schema.py, tests/privacy_scan.py) are adapted from the
+cross-platform-ai-message-bus reference by the same copyright holder, Apache-2.0.

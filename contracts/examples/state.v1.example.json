@@ -1,0 +1,94 @@
+{
+  "approvals": [
+    {
+      "action": "PUBLISH",
+      "expires_at": "2030-01-20T00:00:00Z",
+      "id": "A-001",
+      "ref": null,
+      "status": "ACTIVE",
+      "target": "example-repo"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F-001",
+      "key": "license",
+      "statement": "Apache-2.0 prepared; publication needs owner confirmation"
+    },
+    {
+      "id": "F-002",
+      "key": "test_count",
+      "statement": "42 unit tests passed at T-001"
+    }
+  ],
+  "repositories": [
+    {
+      "name": "example-repo",
+      "ref": "1111111"
+    }
+  ],
+  "responsibilities": [
+    {
+      "agent": "alpha",
+      "role": "implementation and packaging"
+    },
+    {
+      "agent": "bravo",
+      "role": "architecture and independent review"
+    },
+    {
+      "agent": "owner",
+      "role": "authorizes publication, licensing and production changes"
+    }
+  ],
+  "schema": "continuity.state.v1",
+  "scope": "lab",
+  "tasks": [
+    {
+      "action": null,
+      "approval": null,
+      "depends_on": [],
+      "id": "T-001",
+      "status": "DONE",
+      "target": null,
+      "title": "build reference package"
+    },
+    {
+      "action": null,
+      "approval": null,
+      "depends_on": [
+        "T-001"
+      ],
+      "id": "T-002",
+      "status": "OPEN",
+      "target": null,
+      "title": "independent review of package"
+    },
+    {
+      "action": "PUBLISH",
+      "approval": "A-001",
+      "depends_on": [
+        "T-002"
+      ],
+      "id": "T-003",
+      "status": "OPEN",
+      "target": "example-repo",
+      "title": "publish package"
+    },
+    {
+      "action": null,
+      "approval": null,
+      "depends_on": [],
+      "id": "T-004",
+      "status": "OPEN",
+      "target": null,
+      "title": "write release notes"
+    }
+  ],
+  "unknowns": [
+    {
+      "key": "fresh_session_test",
+      "reason": "no real cross-provider session test performed"
+    }
+  ]
+}

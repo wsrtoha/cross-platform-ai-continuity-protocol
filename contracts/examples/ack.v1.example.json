@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "name": "state.json",
+      "sha256": "51d572cdb86b4ba50f014884d64525cfcf3ad17a5b6682be8d48422e5c3e82a3"
+    }
+  ],
+  "custodian": "primary",
+  "kind": "checkpoint",
+  "mac": "a20ac30cbc0499a0b2d90bb88aecf022f5483d464a48d42f5f48bcf7d6121e4a",
+  "manifest_sha256": "573daf186f4a2994d07005d62c84ad6bd66d82f31202d7b0c00f3d7a77513788",
+  "recipient": "bravo",
+  "result": "VERIFIED",
+  "schema": "continuity.ack.v1",
+  "scope": "lab",
+  "verified_at": "2030-01-10T12:10:00Z",
+  "version": 1
+}

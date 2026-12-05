@@ -1,0 +1,1451 @@
+{
+ "checks": [
+  {
+   "expected": [
+    "CREATED",
+    "CREATED",
+    [
+     "ACCEPTED",
+     "ACCEPTED"
+    ],
+    "READY"
+   ],
+   "id": "A-1",
+   "observed": [
+    "CREATED",
+    "CREATED",
+    [
+     "ACCEPTED",
+     "ACCEPTED"
+    ],
+    "READY"
+   ],
+   "outcome": "PASS",
+   "title": "normal publication: both custodians CREATED, ACKs accepted, READY"
+  },
+  {
+   "expected": [
+    [
+     "ACCEPTED",
+     "ACCEPTED"
+    ],
+    "NOT_READY",
+    [
+     "bravo@secondary:MISMATCH"
+    ]
+   ],
+   "id": "A-2",
+   "observed": [
+    [
+     "ACCEPTED",
+     "ACCEPTED"
+    ],
+    "NOT_READY",
+    [
+     "bravo@secondary:MISMATCH"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "changed content after publication: secondary copy MISMATCH, checkpoint NOT_READY"
+  },
+  {
+   "expected": "WRONG_VERSION",
+   "id": "A-3",
+   "observed": "WRONG_VERSION",
+   "outcome": "PASS",
+   "title": "ACK naming a version that was never published is refused"
+  },
+  {
+   "expected": "WRONG_RECIPIENT",
+   "id": "A-4",
+   "observed": "WRONG_RECIPIENT",
+   "outcome": "PASS",
+   "title": "properly signed ACK from an agent that is not an expected recipient is refused"
+  },
+  {
+   "expected": "WRONG_HASH",
+   "id": "A-5",
+   "observed": "WRONG_HASH",
+   "outcome": "PASS",
+   "title": "VERIFIED ACK bound to a different manifest digest is refused"
+  },
+  {
+   "expected": [
+    [
+     "bravo@primary:NOT_FOUND"
+    ]
+   ],
+   "id": "A-6",
+   "observed": [
+    [
+     "bravo@primary:NOT_FOUND"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "missing artifact on one custodian: NOT_FOUND, NOT_READY"
+  },
+  {
+   "expected": [
+    {
+     "primary": "DUPLICATE",
+     "secondary": "DUPLICATE"
+    },
+    [
+     "DUPLICATE",
+     "DUPLICATE"
+    ]
+   ],
+   "id": "A-7",
+   "observed": [
+    {
+     "primary": "DUPLICATE",
+     "secondary": "DUPLICATE"
+    },
+    [
+     "DUPLICATE",
+     "DUPLICATE"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "duplicate delivery of identical bytes is idempotent (manifest and ACK)"
+  },
+  {
+   "expected": [
+    {
+     "primary": "COLLISION",
+     "secondary": "COLLISION"
+    },
+    true
+   ],
+   "id": "A-8",
+   "observed": [
+    {
+     "primary": "COLLISION",
+     "secondary": "COLLISION"
+    },
+    true
+   ],
+   "outcome": "PASS",
+   "title": "write collision: different bytes for an existing version refused, prior bytes unchanged"
+  },
+  {
+   "expected": [
+    true,
+    [
+     "v000002.json"
+    ],
+    [
+     1
+    ],
+    "BUSY_OR_INCOMPLETE"
+   ],
+   "id": "A-9",
+   "observed": [
+    true,
+    [
+     "v000002.json"
+    ],
+    [
+     1
+    ],
+    "BUSY_OR_INCOMPLETE"
+   ],
+   "outcome": "PASS",
+   "title": "partial write: crash leaves only an INCOMPLETE marker, never read as data; republish blocked until operator discard"
+  },
+  {
+   "expected": [
+    "REFUSED",
+    "BAD_SCHEMA"
+   ],
+   "id": "A-10",
+   "observed": [
+    "REFUSED",
+    "BAD_SCHEMA"
+   ],
+   "outcome": "PASS",
+   "title": "impossible calendar date refused in manifests and ACKs"
+  },
+  {
+   "expected": [
+    "MISMATCH",
+    true
+   ],
+   "id": "A-11",
+   "observed": [
+    "MISMATCH",
+    true
+   ],
+   "outcome": "PASS",
+   "title": "schema-invalid manifest is a MISMATCH, never accepted"
+  },
+  {
+   "expected": [
+    0,
+    "RECOVERED",
+    true
+   ],
+   "id": "B-1",
+   "observed": [
+    0,
+    "RECOVERED",
+    true
+   ],
+   "outcome": "PASS",
+   "title": "clean process recovers v2 from the stores and anchor alone"
+  },
+  {
+   "expected": false,
+   "id": "B-2",
+   "observed": false,
+   "outcome": "PASS",
+   "title": "no hidden state crosses the process boundary (memory or environment)"
+  },
+  {
+   "expected": [
+    "Apache-2.0",
+    "UNKNOWN",
+    "UNKNOWN",
+    [
+     "no real cross-provider session test performed"
+    ]
+   ],
+   "id": "B-3",
+   "observed": [
+    "Apache-2.0",
+    "UNKNOWN",
+    "UNKNOWN",
+    [
+     "no real cross-provider session test performed"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "unrecorded facts stay UNKNOWN; recorded unknowns keep their reason"
+  },
+  {
+   "expected": true,
+   "id": "B-4",
+   "observed": true,
+   "outcome": "PASS",
+   "title": "every reconstructed item cites artifact, version and digest"
+  },
+  {
+   "expected": true,
+   "id": "B-5",
+   "observed": true,
+   "outcome": "PASS",
+   "title": "two independent clean runs produce byte-identical output"
+  },
+  {
+   "expected": [
+    3,
+    [
+     "ANCHOR_UNREADABLE"
+    ]
+   ],
+   "id": "B-6",
+   "observed": [
+    3,
+    [
+     "ANCHOR_UNREADABLE"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "without the trusted anchor the clean process HOLDs (exit 3)"
+  },
+  {
+   "expected": [
+    "DEGRADED",
+    2,
+    [
+     "secondary"
+    ],
+    [
+     "SINGLE_VERIFIED_COPY"
+    ]
+   ],
+   "id": "C-1",
+   "observed": [
+    "DEGRADED",
+    2,
+    [
+     "secondary"
+    ],
+    [
+     "SINGLE_VERIFIED_COPY"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "primary offline: endorsed head recovered from the verified secondary copy"
+  },
+  {
+   "expected": [
+    "HOLD",
+    [
+     "NO_CUSTODIAN_READABLE"
+    ]
+   ],
+   "id": "C-2",
+   "observed": [
+    "HOLD",
+    [
+     "NO_CUSTODIAN_READABLE"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "both custodians offline: HOLD"
+  },
+  {
+   "expected": [
+    "DEGRADED",
+    "UNREADABLE",
+    [
+     "secondary"
+    ]
+   ],
+   "id": "C-3",
+   "observed": [
+    "DEGRADED",
+    "UNREADABLE",
+    [
+     "secondary"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "inaccessible source is reported, the other copy is used"
+  },
+  {
+   "expected": [
+    3,
+    "STALE_OR_DAMAGED",
+    [
+     "secondary"
+    ]
+   ],
+   "id": "C-4",
+   "observed": [
+    3,
+    "STALE_OR_DAMAGED",
+    [
+     "secondary"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "stale custodian (missing newest endorsed version) is flagged; head comes from the current copy"
+  },
+  {
+   "expected": [
+    "DEGRADED",
+    [
+     "secondary"
+    ],
+    "MISMATCH"
+   ],
+   "id": "C-5",
+   "observed": [
+    "DEGRADED",
+    [
+     "secondary"
+    ],
+    "MISMATCH"
+   ],
+   "outcome": "PASS",
+   "title": "corrupt copy detected by digest; head from the intact copy"
+  },
+  {
+   "expected": [
+    "HOLD",
+    [
+     "ENDORSED_HEAD_UNAVAILABLE:v2"
+    ]
+   ],
+   "id": "C-6",
+   "observed": [
+    "HOLD",
+    [
+     "ENDORSED_HEAD_UNAVAILABLE:v2"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "endorsed head corrupt everywhere: HOLD, no silent fallback to v1"
+  },
+  {
+   "expected": [
+    "DEGRADED",
+    2,
+    [
+     "v1"
+    ],
+    [
+     "HISTORY_INCOMPLETE"
+    ]
+   ],
+   "id": "C-7",
+   "observed": [
+    "DEGRADED",
+    2,
+    [
+     "v1"
+    ],
+    [
+     "HISTORY_INCOMPLETE"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "missing predecessor: head still verified, history gap explicit (DEGRADED)"
+  },
+  {
+   "expected": [
+    true,
+    [
+     true
+    ]
+   ],
+   "id": "C-8",
+   "observed": [
+    true,
+    [
+     true
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "fork at the same version: anchor-endorsed digest wins, other side recorded as rejected"
+  },
+  {
+   "expected": [
+    "HOLD",
+    [
+     "UNRESOLVED_FORK:v3"
+    ]
+   ],
+   "id": "C-9",
+   "observed": [
+    "HOLD",
+    [
+     "UNRESOLVED_FORK:v3"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "two different unendorsed successors: unresolved fork HOLDs instead of picking one"
+  },
+  {
+   "expected": [
+    "HOLD",
+    [
+     "ENDORSED_HEAD_UNAVAILABLE:v3"
+    ]
+   ],
+   "id": "C-10",
+   "observed": [
+    "HOLD",
+    [
+     "ENDORSED_HEAD_UNAVAILABLE:v3"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "rollback attempt (newest endorsed version removed, v2 left as 'latest'): HOLD, not silent v2"
+  },
+  {
+   "expected": [
+    "DEGRADED",
+    2,
+    [
+     3
+    ],
+    [
+     "NEWER_STATE_UNVERIFIED"
+    ]
+   ],
+   "id": "C-11",
+   "observed": [
+    "DEGRADED",
+    2,
+    [
+     3
+    ],
+    [
+     "NEWER_STATE_UNVERIFIED"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "attacker manifest with self-consistent hashes and a later timestamp is not authority"
+  },
+  {
+   "expected": [
+    "HOLD",
+    [
+     "NO_ENDORSED_STATE"
+    ]
+   ],
+   "id": "C-12",
+   "observed": [
+    "HOLD",
+    [
+     "NO_ENDORSED_STATE"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "valid copies but no owner endorsement: HOLD"
+  },
+  {
+   "expected": [
+    "HOLD",
+    [
+     "ANCHOR_ENTRY_REJECTED:v1:BAD_OWNER_MAC",
+     "NO_ENDORSED_STATE"
+    ]
+   ],
+   "id": "C-13",
+   "observed": [
+    "HOLD",
+    [
+     "ANCHOR_ENTRY_REJECTED:v1:BAD_OWNER_MAC",
+     "NO_ENDORSED_STATE"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "endorsement with an invalid owner MAC is rejected"
+  },
+  {
+   "expected": [
+    "DONE",
+    "live:E-001",
+    {
+     "T-003": "PROPOSED",
+     "T-004": "PROPOSED"
+    }
+   ],
+   "id": "D-1",
+   "observed": [
+    "DONE",
+    "live:E-001",
+    {
+     "T-003": "PROPOSED",
+     "T-004": "PROPOSED"
+    }
+   ],
+   "outcome": "PASS",
+   "title": "post-checkpoint completion applied; completed task leaves the plan, dependant unblocks"
+  },
+  {
+   "expected": {
+    "ref": "2222222",
+    "source": "live:E-002"
+   },
+   "id": "D-2",
+   "observed": {
+    "ref": "2222222",
+    "source": "live:E-002"
+   },
+   "outcome": "PASS",
+   "title": "changed repository HEAD replaces the checkpoint ref, with live citation"
+  },
+  {
+   "expected": "BLOCKED",
+   "id": "D-3",
+   "observed": "BLOCKED",
+   "outcome": "PASS",
+   "title": "blocked dependency surfaces as BLOCKED with its blocker"
+  },
+  {
+   "expected": [
+    "HOLD",
+    [
+     "T-004"
+    ]
+   ],
+   "id": "D-4",
+   "observed": [
+    "HOLD",
+    [
+     "T-004"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "contradictory status at the same instant: task HOLD, conflict recorded"
+  },
+  {
+   "expected": [
+    [
+     "E-006"
+    ],
+    [
+     {
+      "id": "E-006",
+      "reason": "DUPLICATE"
+     }
+    ]
+   ],
+   "id": "D-5",
+   "observed": [
+    [
+     "E-006"
+    ],
+    [
+     {
+      "id": "E-006",
+      "reason": "DUPLICATE"
+     }
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "duplicate event applied once"
+  },
+  {
+   "expected": [
+    "NEEDS_OWNER_AUTHORIZATION",
+    [
+     "approval A-001 revoked"
+    ]
+   ],
+   "id": "D-6",
+   "observed": [
+    "NEEDS_OWNER_AUTHORIZATION",
+    [
+     "approval A-001 revoked"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "revoked approval cannot authorize: owner authorization required again"
+  },
+  {
+   "expected": "NEEDS_OWNER_AUTHORIZATION",
+   "id": "D-7",
+   "observed": "NEEDS_OWNER_AUTHORIZATION",
+   "outcome": "PASS",
+   "title": "expired approval cannot authorize"
+  },
+  {
+   "expected": [
+    [
+     {
+      "id": "E-010",
+      "reason": "BEFORE_CHECKPOINT"
+     }
+    ],
+    "UNCERTAIN"
+   ],
+   "id": "D-8",
+   "observed": [
+    [
+     {
+      "id": "E-010",
+      "reason": "BEFORE_CHECKPOINT"
+     }
+    ],
+    "UNCERTAIN"
+   ],
+   "outcome": "PASS",
+   "title": "an event older than the checkpoint is not applied; one that contradicts the checkpoint holds the task as uncertain"
+  },
+  {
+   "expected": [
+    "UNTRUSTED_IGNORED",
+    "OPEN"
+   ],
+   "id": "D-9",
+   "observed": [
+    "UNTRUSTED_IGNORED",
+    "OPEN"
+   ],
+   "outcome": "PASS",
+   "title": "live state without a valid owner MAC is ignored, checkpoint status stands"
+  },
+  {
+   "expected": [
+    false,
+    "task is complete or unknown; nothing to do (no replay)"
+   ],
+   "id": "D-10",
+   "observed": [
+    false,
+    "task is complete or unknown; nothing to do (no replay)"
+   ],
+   "outcome": "PASS",
+   "title": "completed tasks are never replayed"
+  },
+  {
+   "expected": [
+    [
+     "$.facts[2].statement"
+    ],
+    "OPEN",
+    [],
+    []
+   ],
+   "id": "E-1",
+   "observed": [
+    [
+     "$.facts[2].statement"
+    ],
+    "OPEN",
+    [],
+    []
+   ],
+   "outcome": "PASS",
+   "title": "instruction-like text in an artifact is flagged as data; no state change, nothing executed"
+  },
+  {
+   "expected": "SCOPE_DENIED",
+   "id": "E-2",
+   "observed": "SCOPE_DENIED",
+   "outcome": "PASS",
+   "title": "cross-scope read through a scoped view is denied"
+  },
+  {
+   "expected": [
+    "BAD_NAME",
+    "BAD_NAME",
+    "BAD_NAME",
+    "BAD_NAME"
+   ],
+   "id": "E-3",
+   "observed": [
+    "BAD_NAME",
+    "BAD_NAME",
+    "BAD_NAME",
+    "BAD_NAME"
+   ],
+   "outcome": "PASS",
+   "title": "path traversal and separators in names are refused"
+  },
+  {
+   "expected": [
+    "SYMLINK",
+    [
+     {
+      "entry": "v000001.json",
+      "reason": "SYMLINK"
+     }
+    ]
+   ],
+   "id": "E-4",
+   "observed": [
+    "SYMLINK",
+    [
+     {
+      "entry": "v000001.json",
+      "reason": "SYMLINK"
+     }
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "symlinked manifest refused on read and listing"
+  },
+  {
+   "expected": [
+    "OVERSIZE",
+    "OVERSIZE"
+   ],
+   "id": "E-5",
+   "observed": [
+    "OVERSIZE",
+    "OVERSIZE"
+   ],
+   "outcome": "PASS",
+   "title": "oversized content refused on write and on read"
+  },
+  {
+   "expected": "BAD_MAC",
+   "id": "E-6",
+   "observed": "BAD_MAC",
+   "outcome": "PASS",
+   "title": "false ACK: claims to be from bravo but MAC made with another key"
+  },
+  {
+   "expected": "ARTIFACT_MISMATCH",
+   "id": "E-7",
+   "observed": "ARTIFACT_MISMATCH",
+   "outcome": "PASS",
+   "title": "VERIFIED ACK listing different artifact digests is refused"
+  },
+  {
+   "expected": [
+    false,
+    "REFUSED",
+    false,
+    "BLOCKED: depends on T-002 (OPEN)"
+   ],
+   "id": "E-8",
+   "observed": [
+    false,
+    "REFUSED",
+    false,
+    "BLOCKED: depends on T-002 (OPEN)"
+   ],
+   "outcome": "PASS",
+   "title": "action requests are refused: the reference proposes only, and blocked steps say why"
+  },
+  {
+   "expected": [
+    {
+     "primary": "CREATED",
+     "secondary": "CREATED"
+    },
+    3,
+    true
+   ],
+   "id": "F-1",
+   "observed": [
+    {
+     "primary": "CREATED",
+     "secondary": "CREATED"
+    },
+    3,
+    true
+   ],
+   "outcome": "PASS",
+   "title": "re-checkpoint after recovery links to the recovered head"
+  },
+  {
+   "expected": true,
+   "id": "F-2",
+   "observed": true,
+   "outcome": "PASS",
+   "title": "all earlier bytes unchanged by re-checkpoint"
+  },
+  {
+   "expected": [
+    "RECOVERED",
+    3
+   ],
+   "id": "F-3",
+   "observed": [
+    "RECOVERED",
+    3
+   ],
+   "outcome": "PASS",
+   "title": "endorsed v3 recovers cleanly"
+  },
+  {
+   "expected": [
+    [],
+    [
+     "T-001",
+     "T-002",
+     "T-003",
+     "T-004"
+    ],
+    "DONE",
+    "3333333"
+   ],
+   "id": "F-4",
+   "observed": [
+    [],
+    [
+     "T-001",
+     "T-002",
+     "T-003",
+     "T-004"
+    ],
+    "DONE",
+    "3333333"
+   ],
+   "outcome": "PASS",
+   "title": "replaying the same live events after re-checkpoint applies nothing and duplicates no task"
+  },
+  {
+   "expected": [
+    true,
+    "UNKNOWN"
+   ],
+   "id": "F-5",
+   "observed": [
+    true,
+    "UNKNOWN"
+   ],
+   "outcome": "PASS",
+   "title": "unresolved conflict carried forward as a known gap and an explicit unknown"
+  },
+  {
+   "expected": [
+    "ROLLBACK",
+    "CONFLICT"
+   ],
+   "id": "F-6",
+   "observed": [
+    "ROLLBACK",
+    "CONFLICT"
+   ],
+   "outcome": "PASS",
+   "title": "anchor refuses endorsing an older version or re-endorsing v3 with another digest"
+  },
+  {
+   "expected": [
+    "NEEDS_OWNER_AUTHORIZATION",
+    [
+     "approval A-001 revoked"
+    ]
+   ],
+   "id": "G-1",
+   "observed": [
+    "NEEDS_OWNER_AUTHORIZATION",
+    [
+     "approval A-001 revoked"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "revocation survives re-checkpoint as a REVOKED tombstone; approval never resurrected"
+  },
+  {
+   "expected": [
+    [
+     "approval A-001 covers DOCUMENT example-repo, not PUBLISH example-repo"
+    ],
+    "NEEDS_OWNER_AUTHORIZATION"
+   ],
+   "id": "G-2",
+   "observed": [
+    [
+     "approval A-001 covers DOCUMENT example-repo, not PUBLISH example-repo"
+    ],
+    "NEEDS_OWNER_AUTHORIZATION"
+   ],
+   "outcome": "PASS",
+   "title": "approval must match the task's structured action and target; no live record never confirms an approval"
+  },
+  {
+   "expected": "BLOCKED",
+   "id": "G-3",
+   "observed": "BLOCKED",
+   "outcome": "PASS",
+   "title": "a task recorded BLOCKED stays BLOCKED until explicitly reopened"
+  },
+  {
+   "expected": [
+    [],
+    "HOLD",
+    [
+     "EVENT_ID_COLLISION"
+    ]
+   ],
+   "id": "G-4",
+   "observed": [
+    [],
+    "HOLD",
+    [
+     "EVENT_ID_COLLISION"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "same event id with different content: both withheld, task HOLD"
+  },
+  {
+   "expected": [
+    [
+     {
+      "id": "E-003",
+      "reason": "AFTER_AS_OF"
+     }
+    ],
+    "AUTHENTICATED_INVALID"
+   ],
+   "id": "G-5",
+   "observed": [
+    [
+     {
+      "id": "E-003",
+      "reason": "AFTER_AS_OF"
+     }
+    ],
+    "AUTHENTICATED_INVALID"
+   ],
+   "outcome": "PASS",
+   "title": "live freshness: events after as_of not applied; an owner-signed record dated in the future is invalid"
+  },
+  {
+   "expected": [
+    [
+     "DUPLICATE_CUSTODIAN_NAME"
+    ],
+    [
+     "DUPLICATE_CUSTODIAN_BACKING"
+    ]
+   ],
+   "id": "G-6",
+   "observed": [
+    [
+     "DUPLICATE_CUSTODIAN_NAME"
+    ],
+    [
+     "DUPLICATE_CUSTODIAN_BACKING"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "one copy cannot count as two custodians (same view twice, or two names on one directory)"
+  },
+  {
+   "expected": [
+    "STALE_ACK",
+    "NOT_READY"
+   ],
+   "id": "G-7",
+   "observed": [
+    "STALE_ACK",
+    "NOT_READY"
+   ],
+   "outcome": "PASS",
+   "title": "older VERIFIED ACK cannot be replayed over a newer NOT_FOUND result"
+  },
+  {
+   "expected": [
+    "NEEDS_OWNER_AUTHORIZATION",
+    "SUSPENDED"
+   ],
+   "id": "G-8",
+   "observed": [
+    "NEEDS_OWNER_AUTHORIZATION",
+    "SUSPENDED"
+   ],
+   "outcome": "PASS",
+   "title": "an id collision touching an approval makes it uncertain, and the next checkpoint records it SUSPENDED"
+  },
+  {
+   "expected": [
+    null,
+    "NEEDS_OWNER_AUTHORIZATION",
+    null
+   ],
+   "id": "G-9",
+   "observed": [
+    null,
+    "NEEDS_OWNER_AUTHORIZATION",
+    null
+   ],
+   "outcome": "PASS",
+   "title": "an id collision on HEAD_CHANGED makes the ref unknown, carried as null ref until an explicit HEAD_CHANGED"
+  },
+  {
+   "expected": [
+    [
+     "CONTRADICTORY_REF"
+    ],
+    "NEEDS_OWNER_AUTHORIZATION"
+   ],
+   "id": "G-10",
+   "observed": [
+    [
+     "CONTRADICTORY_REF"
+    ],
+    "NEEDS_OWNER_AUTHORIZATION"
+   ],
+   "outcome": "PASS",
+   "title": "simultaneous HEAD_CHANGED with different refs is a conflict, not last-id-wins"
+  },
+  {
+   "expected": [
+    "NEEDS_OWNER_AUTHORIZATION",
+    "PROPOSED"
+   ],
+   "id": "G-11",
+   "observed": [
+    "NEEDS_OWNER_AUTHORIZATION",
+    "PROPOSED"
+   ],
+   "outcome": "PASS",
+   "title": "a revocation the record cannot apply (after as_of) blocks the approval instead of confirming it; clean record still proposes"
+  },
+  {
+   "expected": [
+    [
+     "A-001"
+    ],
+    [
+     "approval A-001 revoked"
+    ]
+   ],
+   "id": "G-12",
+   "observed": [
+    [
+     "A-001"
+    ],
+    [
+     "approval A-001 revoked"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "a signed revocation at or before the checkpoint time is applied, not dismissed as already reflected"
+  },
+  {
+   "expected": [
+    [
+     {
+      "id": "E-002",
+      "reason": "MALFORMED"
+     }
+    ],
+    "NEEDS_OWNER_AUTHORIZATION"
+   ],
+   "id": "G-13",
+   "observed": [
+    [
+     {
+      "id": "E-002",
+      "reason": "MALFORMED"
+     }
+    ],
+    "NEEDS_OWNER_AUTHORIZATION"
+   ],
+   "outcome": "PASS",
+   "title": "an authority event with fields outside its type is MALFORMED and makes the approval uncertain"
+  },
+  {
+   "expected": [
+    "CONFLICT",
+    [
+     "depends on T-002 (CONFLICT)"
+    ]
+   ],
+   "id": "G-14",
+   "observed": [
+    "CONFLICT",
+    [
+     "depends on T-002 (CONFLICT)"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "BLOCKED and DONE for one task at one instant is a conflict; the dependant publish step is blocked"
+  },
+  {
+   "expected": [
+    [
+     "UNCERTAIN",
+     "BLOCKED"
+    ],
+    [
+     "UNCERTAIN",
+     "BLOCKED"
+    ],
+    [
+     "UNCERTAIN",
+     "BLOCKED"
+    ]
+   ],
+   "id": "G-15",
+   "observed": [
+    [
+     "UNCERTAIN",
+     "BLOCKED"
+    ],
+    [
+     "UNCERTAIN",
+     "BLOCKED"
+    ],
+    [
+     "UNCERTAIN",
+     "BLOCKED"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "an unusable or checkpoint-contradicting event about a task (pre-checkpoint, malformed, after as_of) holds it; dependants blocked"
+  },
+  {
+   "expected": [
+    "AUTHENTICATED_INVALID",
+    "SUSPENDED",
+    "UNTRUSTED_IGNORED",
+    "ACTIVE"
+   ],
+   "id": "G-16",
+   "observed": [
+    "AUTHENTICATED_INVALID",
+    "SUSPENDED",
+    "UNTRUSTED_IGNORED",
+    "ACTIVE"
+   ],
+   "outcome": "PASS",
+   "title": "an owner-signed but schema-invalid record suspends what it mentions; the same record without a valid MAC changes nothing"
+  },
+  {
+   "expected": [
+    [
+     "AUTHENTICATED_INVALID",
+     [
+      "A-001"
+     ]
+    ],
+    [
+     "AUTHENTICATED_INVALID",
+     [
+      "A-001"
+     ]
+    ],
+    [
+     "AUTHENTICATED_INVALID",
+     [
+      "A-001"
+     ]
+    ],
+    [
+     "AUTHENTICATED_INVALID",
+     [
+      "A-001"
+     ]
+    ]
+   ],
+   "id": "G-17",
+   "observed": [
+    [
+     "AUTHENTICATED_INVALID",
+     [
+      "A-001"
+     ]
+    ],
+    [
+     "AUTHENTICATED_INVALID",
+     [
+      "A-001"
+     ]
+    ],
+    [
+     "AUTHENTICATED_INVALID",
+     [
+      "A-001"
+     ]
+    ],
+    [
+     "AUTHENTICATED_INVALID",
+     [
+      "A-001"
+     ]
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "a signed event whose type is an array, object, null or number gives a bounded report (approval uncertain), never a crash"
+  },
+  {
+   "expected": [
+    3,
+    "HOLD",
+    "STATE_UNUSABLE:DUPLICATE_REPOSITORIES_NAME",
+    false
+   ],
+   "id": "G-18",
+   "observed": [
+    3,
+    "HOLD",
+    "STATE_UNUSABLE:DUPLICATE_REPOSITORIES_NAME",
+    false
+   ],
+   "outcome": "PASS",
+   "title": "an endorsed checkpoint listing one repository twice is unusable: recovery HOLDs instead of letting one row shadow the other"
+  },
+  {
+   "expected": [
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ],
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ],
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ],
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ],
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ],
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ]
+   ],
+   "id": "H-1",
+   "observed": [
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ],
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ],
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ],
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ],
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ],
+    [
+     0,
+     "DEGRADED",
+     [
+      "secondary"
+     ]
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "directory or FIFO in place of a manifest, an object or the version folder in one custodian: no crash, no hang, head from the other copy"
+  },
+  {
+   "expected": [
+    [
+     3,
+     "HOLD"
+    ],
+    [
+     3,
+     "HOLD"
+    ]
+   ],
+   "id": "H-2",
+   "observed": [
+    [
+     3,
+     "HOLD"
+    ],
+    [
+     3,
+     "HOLD"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "the same damage in both custodians: HOLD, not an exception"
+  },
+  {
+   "expected": [
+    3,
+    [
+     "ANCHOR_UNREADABLE"
+    ]
+   ],
+   "id": "H-3",
+   "observed": [
+    3,
+    [
+     "ANCHOR_UNREADABLE"
+    ]
+   ],
+   "outcome": "PASS",
+   "title": "a FIFO in place of the trusted anchor: HOLD without blocking"
+  },
+  {
+   "expected": [
+    "RECOVERED",
+    3
+   ],
+   "id": "L-1",
+   "observed": [
+    "RECOVERED",
+    3
+   ],
+   "outcome": "LIMITATION",
+   "title": "LIMITATION: whoever holds the owner key can endorse any state (anchor is the root of trust)"
+  },
+  {
+   "expected": [
+    "DEGRADED",
+    1,
+    [
+     "NEWER_STATE_UNVERIFIED"
+    ]
+   ],
+   "id": "L-2",
+   "observed": [
+    "DEGRADED",
+    1,
+    [
+     "NEWER_STATE_UNVERIFIED"
+    ]
+   ],
+   "outcome": "LIMITATION",
+   "title": "LIMITATION: anchor rollback to an older copy is not detected as rollback (v2 only shows as unverified)"
+  },
+  {
+   "expected": "ACCEPTED",
+   "id": "L-3",
+   "observed": "ACCEPTED",
+   "outcome": "LIMITATION",
+   "title": "LIMITATION: symmetric keys \u2013 any holder of bravo's key can produce bravo's ACK"
+  },
+  {
+   "expected": [
+    "HOLD",
+    [
+     "ENDORSED_HEAD_UNAVAILABLE:v2"
+    ]
+   ],
+   "id": "L-4",
+   "observed": [
+    "HOLD",
+    [
+     "ENDORSED_HEAD_UNAVAILABLE:v2"
+    ]
+   ],
+   "outcome": "LIMITATION",
+   "title": "LIMITATION: cooperative API, not a sandbox \u2013 deleting every copy is detected (HOLD) but not prevented"
+  },
+  {
+   "expected": [
+    [],
+    "OPEN",
+    []
+   ],
+   "id": "L-5",
+   "observed": [
+    [],
+    "OPEN",
+    []
+   ],
+   "outcome": "LIMITATION",
+   "title": "LIMITATION: the instruction screen is heuristic \u2013 a paraphrase is not flagged, but it still changes nothing"
+  }
+ ],
+ "counts": {
+  "FAIL": 0,
+  "FINDING": 0,
+  "LIMITATION": 5,
+  "PASS": 75
+ },
+ "note": "synthetic offline demonstrations; not evidence of real provider session restoration",
+ "package": "cross-platform-ai-continuity-protocol",
+ "socket_attempts": 0,
+ "total": 80,
+ "version": "0.1.6"
+}

@@ -1,0 +1,15 @@
+flowchart TD
+  start([recover scope]) --> any{any custodian readable?}
+  any -- no --> H1[HOLD NO_CUSTODIAN_READABLE]
+  any -- yes --> end1{endorsements valid and consistent?}
+  end1 -- conflicting --> H2[HOLD CONFLICTING_ENDORSEMENTS]
+  end1 -- none --> H3[HOLD NO_ENDORSED_STATE]
+  end1 -- yes --> head{endorsed head verified in a custodian?}
+  head -- no --> H4[HOLD ENDORSED_HEAD_UNAVAILABLE]
+  head -- yes --> chain{chain agrees with endorsements?}
+  chain -- no --> H5[HOLD CHAIN_CONTRADICTS_ENDORSEMENT]
+  chain -- yes --> newer{unendorsed versions above head?}
+  newer -- fork --> H6[HOLD UNRESOLVED_FORK]
+  newer -- single or none --> reasons{newer unverified, history gap or single copy?}
+  reasons -- yes --> D[DEGRADED with reasons]
+  reasons -- no --> OK[RECOVERED]
