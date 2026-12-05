@@ -75,3 +75,11 @@ All earlier regressions passed on the exact archive (79 tests, 77 demonstration 
 Fix in v0.1.6: one helper, `continuity/safeio.py`, now does every file read for the stores, the trusted anchor and the CLI's live-record file. It opens without following a final symlink and without blocking, requires the opened descriptor to be a regular file, caps the size, and reports every OS error as a short code. Listings report version-shaped entries that are not regular files as `NOT_REGULAR`, and a version folder that is not a directory makes that custodian unavailable. Recovery then returns the endorsed head from the other custodian as DEGRADED, or HOLD when both are damaged.
 
 Pinned by H-1..H-3 (run through the CLI in a separate process with a timeout, so a hang fails the gate) and `SixthReviewRegressionTests`, with regular-file positive controls. This is graceful handling of damaged storage. It is not a sandbox and does not claim to be race-proof (limitations 4 and 8).
+
+## v0.1.6 – second-provider adversarial review – PASS (scoped)
+
+The reviewer verified the exact archive and reran the unit tests, demonstrations and public privacy scan (84 tests, 80 demonstration checks). It added its own matrix on unmodified code: 24 storage cases (socket, oversize, invalid bytes, symlink, FIFO and directory at manifest and object paths, one custodian and both) and 6 anchor cases. All behaved as specified, and no new blocking defect was reproduced. The scope was frozen, and the archive ran green in CI in a private repository. The reviewer subsequently inspected the private GitHub CI logs and verified the credential gate: seven reviewed baseline findings, zero new and zero stale. The private-denylist scan remains author-reported.
+
+## v0.1.7 – documentation only
+
+No code, test, contract or demonstration logic changed. README, evidence-provenance, the maturity matrix and limitation 6 now record the manual fresh-session exercise of 2026-12-05 with its limits, in place of "not yet performed". The version string changed, so the committed demonstration results were regenerated; they differ from v0.1.6 only in that string.

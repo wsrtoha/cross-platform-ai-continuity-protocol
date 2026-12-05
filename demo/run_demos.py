@@ -755,11 +755,11 @@ def main() -> int:
             CHECKS.append({"id": f.__name__, "title": "scenario crashed", "expected": "no exception",
                            "observed": f"{type(e).__name__}: {e}", "outcome": "FAIL"})
     counts = {k: sum(1 for c in CHECKS if c["outcome"] == k) for k in ("PASS", "LIMITATION", "FINDING", "FAIL")}
-    result = {"package": "cross-platform-ai-continuity-protocol", "version": "0.1.6", "checks": CHECKS,
+    result = {"package": "cross-platform-ai-continuity-protocol", "version": "0.1.7", "checks": CHECKS,
               "counts": counts, "total": len(CHECKS), "socket_attempts": len(SOCKET_ATTEMPTS),
               "note": "synthetic offline demonstrations; not evidence of real provider session restoration"}
     (out_dir / "results.json").write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
-    lines = ["# Demonstration results – v0.1.6", "",
+    lines = ["# Demonstration results – v0.1.7", "",
              f"{len(CHECKS)} checks: {counts['PASS']} PASS, {counts['LIMITATION']} LIMITATION, "
              f"{counts['FINDING']} FINDING, {counts['FAIL']} FAIL. Socket attempts: {len(SOCKET_ATTEMPTS)}.", "",
              "| ID | Check | Outcome |", "|---|---|---|"]

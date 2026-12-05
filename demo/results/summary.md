@@ -1,4 +1,4 @@
-# Demonstration results – v0.1.6
+# Demonstration results – v0.1.7
 
 80 checks: 75 PASS, 5 LIMITATION, 0 FINDING, 0 FAIL. Socket attempts: 0.
 
