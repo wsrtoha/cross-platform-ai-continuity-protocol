@@ -1,6 +1,6 @@
 # Test coverage against the engineering specification
 
-Demonstration IDs refer to `demo/run_demos.py`; unit tests are in `tests/test_continuity.py`. Coverage means the behaviour is exercised against synthetic fixtures – not that real AI sessions were recovered.
+Demonstration IDs refer to `demo/run_demos.py`; unit tests are in `tests/test_continuity.py`. Coverage means the behavior is exercised against synthetic fixtures – not that real AI sessions were recovered.
 
 | Specification item | Demonstrations | Unit tests |
 |---|---|---|
@@ -29,4 +29,4 @@ Demonstration IDs refer to `demo/run_demos.py`; unit tests are in `tests/test_co
 | H special storage entries: directory or FIFO at manifest, object, version-folder and anchor paths; one custodian and both; separate process with timeout | H-1..H-3 (and SixthReviewRegressionTests) |
 | L documented limitations | L-1..L-5 |
 
-Process isolation: scenario B runs recovery with `python3 -I` in a child process with an empty environment, passing only store and anchor paths; a marker held in the parent's memory and environment must not appear in the output, and two runs must be byte-identical.
+Process isolation: scenario B runs recovery with `python3 -I` in a child process with an empty environment, passing only store and anchor paths. A marker held in the parent's memory and environment must not appear in the output, and two runs must be byte-identical.

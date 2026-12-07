@@ -19,7 +19,7 @@ Scanner decisions (both v0.1.0 shortcuts rejected and replaced):
 - **Privacy scan P-5.** The broad regex exemption for copyright lines and GitHub links let any identity or URL through. It is now an exact allowlist: three owner-approved lines, each pinned to one file by the sha256 of the whole line. The self-test proves that the same text in another file, an arbitrary GitHub link, and an edited line are all still detected.
 - **Secret scan.** The global `--exclude-secrets '^[0-9a-f]{64}$'` would have hidden any 256-bit hex credential. detect-secrets now runs unfiltered on tracked files. Every finding must match a reviewed baseline entry (file, detector, line and hashed value), and stale entries fail. The self-test shows that a new synthetic hex credential and a changed fixture value are both caught.
 
-A preliminary concern about conflicting anchor endorsements (A, B, A at one version) was not reproduced. The existing HOLD behaviour is kept under test.
+A preliminary concern about conflicting anchor endorsements (A, B, A at one version) was not reproduced. The existing HOLD behavior is kept under test.
 
 Note: in CI the detect-secrets pin is written `pip install "detect-secrets==1.5.0"`. Unquoted, detect-secrets' own keyword detector reports the `secrets==` text as an assignment, and that would be the only finding outside the baseline.
 
@@ -70,7 +70,7 @@ The same value-type table was also run by the author against ACK acceptance, sta
 
 ## v0.1.5 – second-provider adversarial review – REWORK
 
-All earlier regressions passed on the exact archive (79 tests, 77 demonstration checks). The reviewer found one storage-availability class, reproduced on unmodified v0.1.5 as a non-root user: a directory in place of a manifest or object raised `IsADirectoryError`; a FIFO with no writer hung the reader until killed; a file or FIFO in place of the version folder raised `NotADirectoryError`. In every case the second custodian was intact, so recovery should have continued.
+All earlier regressions passed on the exact archive (79 tests, 77 demonstration checks). The reviewer found one storage-availability class, reproduced on unmodified v0.1.5 as a non-root user. A directory in place of a manifest or object raised `IsADirectoryError`. A FIFO with no writer hung the reader until killed. A file or FIFO in place of the version folder raised `NotADirectoryError`. In every case the second custodian was intact, so recovery should have continued.
 
 Fix in v0.1.6: one helper, `continuity/safeio.py`, now does every file read for the stores, the trusted anchor and the CLI's live-record file. It opens without following a final symlink and without blocking, requires the opened descriptor to be a regular file, caps the size, and reports every OS error as a short code. Listings report version-shaped entries that are not regular files as `NOT_REGULAR`, and a version folder that is not a directory makes that custodian unavailable. Recovery then returns the endorsed head from the other custodian as DEGRADED, or HOLD when both are damaged.
 

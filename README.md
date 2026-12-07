@@ -2,9 +2,9 @@
 
 A small, offline reference implementation of one problem: **an AI assistant session ends, and a new session, possibly with a different provider, has to pick up the work without access to the old conversation.** The new session cannot rely on hidden chat memory. It has to rebuild its context from documents: what it is responsible for, which tasks are open, what has been decided, and what is still unknown. Those documents have to be the right ones, unchanged and current.
 
-This repository models that recovery with immutable checkpoints, two custodians, digest-bound acknowledgements and a separate trusted anchor. It runs on the Python 3.11+ standard library only, with local files, no network and no real AI providers.
+This repository models that recovery with immutable checkpoints, two custodians, digest-bound acknowledgments and a separate trusted anchor. It runs on the Python 3.11+ standard library only, with local files, no network and no real AI providers.
 
-> **Scope and maturity.** This is a synthetic reference (v0.1.7). It is not a product and not a deployment, and the Python code here has never been run against a real AI provider. The protocol it models is used informally by the author between assistants, with document exchange and sha256 readback. Separately from this code, the author ran one manual exercise in which a new ChatGPT session and a new Claude session each reported reconstructing the working state using retrieved recovery documents under read-only input restrictions. The reports supported a scoped operational pass; complete session isolation was not established, and no actual storage outage was tested. What it does and does not show is in [docs/evidence-provenance.md](docs/evidence-provenance.md).
+> **Scope and maturity.** This is a synthetic reference (v0.1.7). It is not a product and not a deployment, and the Python code here has never been run against a real AI provider. The protocol it models is used informally by the author between assistants, with document exchange and sha256 readback. Separately from this code, the author ran one manual exercise: a new ChatGPT session and a new Claude session, each limited to read-only input, reported that they had rebuilt the working state from the retrieved recovery documents. The reports supported a scoped operational pass; complete session isolation was not established, and no actual storage outage was tested. What that exercise does and does not show is in [docs/evidence-provenance.md](docs/evidence-provenance.md).
 
 ## Architecture
 
@@ -48,7 +48,7 @@ python3 tests/privacy_scan.py --self-test && python3 tests/privacy_scan.py
 python3 tests/credential_gate.py --self-test && python3 tests/credential_gate.py   # needs detect-secrets
 ```
 
-Results from the v0.1.7 package, run from the exact archive as a non-root user. The code and tests are those of v0.1.6, which passed the second-provider review and CI in a private repository; v0.1.7 changes documentation and version metadata only:
+Results below are from the v0.1.7 package, run from the exact archive as a non-root user. Its code and tests are those of v0.1.6, which passed the second-provider review and CI in a private repository; v0.1.7 changes only documentation and version metadata:
 
 | Gate | Result |
 |---|---|
