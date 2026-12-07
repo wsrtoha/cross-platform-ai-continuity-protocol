@@ -83,3 +83,7 @@ The reviewer verified the exact archive and reran the unit tests, demonstrations
 ## v0.1.7 – documentation only
 
 No code, test, contract or demonstration logic changed. README, evidence-provenance, the maturity matrix and limitation 6 now record the manual fresh-session exercise of 2026-12-05 with its limits, in place of "not yet performed". The version string changed, so the committed demonstration results were regenerated; they differ from v0.1.6 only in that string.
+
+## Test hygiene after v0.1.7 – tests only
+
+Found by the author while preparing a README-only change: the two `test_w1_special_entry_*` tests call `setUp()` once per case inside a loop, so each new case replaced the previous temporary directory without cleaning it up. Python then removed the directories implicitly at exit and printed 32 `ResourceWarning` lines (16 warnings) on CPython 3.11, 3.12 and 3.13. Results were not affected. Each loop now calls `tearDown()` before `setUp()`. No code, contract, demonstration or version string changed; the test count is unchanged.

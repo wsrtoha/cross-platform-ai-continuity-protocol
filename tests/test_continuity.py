@@ -860,6 +860,7 @@ class SixthReviewRegressionTests(Base):
 
     def test_w1_special_entry_in_one_custodian_recovers_from_the_other(self):
         for what, how in self.CASES:
+            self.tearDown()     # release the previous case's temporary directory before a fresh setUp
             self.setUp()
             self.spoil("primary", what, how)
             with self.subTest(what=what, how=how):
@@ -868,6 +869,7 @@ class SixthReviewRegressionTests(Base):
 
     def test_w1_special_entry_in_both_custodians_holds(self):
         for what, how in self.CASES:
+            self.tearDown()     # release the previous case's temporary directory before a fresh setUp
             self.setUp()
             self.spoil("primary", what, how)
             self.spoil("secondary", what, how)
