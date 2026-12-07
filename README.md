@@ -6,6 +6,27 @@ This repository models that recovery with immutable checkpoints, two custodians,
 
 > **Scope and maturity.** This is a synthetic reference (v0.1.7). It is not a product and not a deployment, and the Python code here has never been run against a real AI provider. The protocol it models is used informally by the author between assistants, with document exchange and sha256 readback. Separately from this code, the author ran one manual exercise in which a new ChatGPT session and a new Claude session each reported reconstructing the working state using retrieved recovery documents under read-only input restrictions. The reports supported a scoped operational pass; complete session isolation was not established, and no actual storage outage was tested. What it does and does not show is in [docs/evidence-provenance.md](docs/evidence-provenance.md).
 
+## Architecture
+
+```mermaid
+flowchart LR
+  P[Publisher session] -->|publish manifest + objects| S1[(Primary custodian)]
+  P -->|publish manifest + objects| S2[(Secondary custodian)]
+  R[Recipient] -->|verify copy| S1
+  R -->|verify copy| S2
+  R -->|signed ACK| G[Publisher registry]
+  O[Owner] -->|endorse exact digest| A[[Trusted anchor]]
+  F[Fresh process] -->|read| S1
+  F -->|read| S2
+  F -->|keys and endorsements| A
+  F --> B[Briefing with citations]
+  L[Owner-signed live record] --> C[Reconcile]
+  B --> C --> N[Proposed next steps - never executed]
+  C --> K[Checkpoint v+1]
+```
+
+Source: [`architecture/components.mmd`](architecture/components.mmd).
+
 ## What it does
 
 | Step | Module | Guarantee in this reference |
