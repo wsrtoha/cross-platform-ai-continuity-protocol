@@ -1,10 +1,31 @@
 # Cross-Platform AI Continuity Protocol
 
+[![ci](https://github.com/wsrtoha/cross-platform-ai-continuity-protocol/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wsrtoha/cross-platform-ai-continuity-protocol/actions/workflows/ci.yml?query=branch%3Amain)
+
 A small, offline reference implementation of one problem: **an AI assistant session ends, and a new session, possibly with a different provider, has to pick up the work without access to the old conversation.** The new session cannot rely on hidden chat memory. It has to rebuild its context from documents: what it is responsible for, which tasks are open, what has been decided, and what is still unknown. Those documents have to be the right ones, unchanged and current.
 
 This repository models that recovery with immutable checkpoints, two custodians, digest-bound acknowledgments and a separate trusted anchor. It runs on the Python 3.11+ standard library only, with local files, no network and no real AI providers.
 
 > **Scope and maturity.** This is a synthetic reference (v0.1.7). It is not a product and not a deployment, and the Python code here has never been run against a real AI provider. The protocol it models is used informally by the author between assistants, with document exchange and sha256 readback. Separately from this code, the author ran one manual exercise: a new ChatGPT session and a new Claude session, each limited to read-only input, reported that they had rebuilt the working state from the retrieved recovery documents. The reports supported a scoped operational pass; complete session isolation was not established, and no actual storage outage was tested. What that exercise does and does not show is in [docs/evidence-provenance.md](docs/evidence-provenance.md).
+
+## Example in action
+
+The demonstrations publish synthetic checkpoints to two local custodians and then try to break the recovery. They run offline:
+
+```
+python3 demo/run_demos.py
+```
+
+Excerpt (rows A-1, A-2, A-4, L-2) from the committed [`demo/results/summary.md`](demo/results/summary.md):
+
+| ID | Check | Outcome |
+|---|---|---|
+| A-1 | normal publication: both custodians CREATED, ACKs accepted, READY | PASS |
+| A-2 | changed content after publication: secondary copy MISMATCH, checkpoint NOT_READY | PASS |
+| A-4 | properly signed ACK from an agent that is not an expected recipient is refused | PASS |
+| L-2 | LIMITATION: anchor rollback to an older copy is not detected as rollback (v2 only shows as unverified) | LIMITATION |
+
+Full run: 80 checks, 75 PASS, 5 documented LIMITATION, 0 FINDING, 0 FAIL.
 
 ## Architecture
 
